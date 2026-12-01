@@ -7,8 +7,6 @@
 package goanalysis
 
 import (
-	"bytes"
-	"encoding/gob"
 	"errors"
 	"fmt"
 	"go/types"
@@ -49,6 +47,7 @@ type action struct {
 	loadCachedFactsOk   bool
 	isInitialPkg        bool
 	needAnalyzeSource   bool
+	factDeps            map[*types.Package]*action
 }
 
 // NOTE(ldez) no alteration.
@@ -113,9 +112,13 @@ func (act *action) analyze() {
 
 		} else if dep.Analyzer == act.Analyzer { // (always true)
 			// Same analysis, different package (vertical edge):
-			// serialized facts produced by prerequisite analysis
+			// facts produced by prerequisite analysis
 			// become available to this analysis pass.
-			inheritFacts(act, dep)
+			// NOTE(golangci-lint): the facts are not copied, they are read from the dependency (see runner_facts.go).
+			if act.factDeps == nil {
+				act.factDeps = make(map[*types.Package]*action)
+			}
+			act.factDeps[dep.Package.Types] = dep
 		}
 	}
 
@@ -128,10 +131,6 @@ func (act *action) analyze() {
 	// 			pkg.Name == "", pkg.PkgPath == "", pkg.Types == nil, pkg.Fset == nil, pkg.TypesSizes == nil))
 	// 	}
 	// }
-
-	if isFactsDebug {
-		factsDebugf("%s: Inherited facts in %s", act, time.Since(t0))
-	}
 
 	module := &analysis.Module{} // possibly empty (non nil) in go/analysis drivers.
 	if mod := act.Package.Module; mod != nil {
@@ -217,105 +216,6 @@ func (act *action) analyze() {
 	}
 }
 
-// NOTE(ldez) altered: logger; sanityCheck.
-// inheritFacts populates act.facts with
-// those it obtains from its dependency, dep.
-func inheritFacts(act, dep *action) {
-	const sanityCheck = false
-
-	for key, fact := range dep.objectFacts {
-		// Filter out facts related to objects
-		// that are irrelevant downstream
-		// (equivalently: not in the compiler export data).
-		if !exportedFrom(key.obj, dep.Package.Types) {
-			if isFactsInheritDebug {
-				factsInheritDebugf("%v: discarding %T fact from %s for %s: %s", act, fact, dep, key.obj, fact)
-			}
-			continue
-		}
-
-		// Optionally serialize/deserialize fact
-		// to verify that it works across address spaces.
-		if sanityCheck {
-			encodedFact, err := codeFact(fact)
-			if err != nil {
-				act.runner.log.Panicf("internal error: encoding of %T fact failed in %v: %v", fact, act, err)
-			}
-			fact = encodedFact
-		}
-
-		if isFactsInheritDebug {
-			factsInheritDebugf("%v: inherited %T fact for %s: %s", act, fact, key.obj, fact)
-		}
-
-		act.objectFacts[key] = fact
-	}
-
-	for key, fact := range dep.packageFacts {
-		// TODO: filter out facts that belong to
-		// packages not mentioned in the export data
-		// to prevent side channels.
-		//
-		// The Pass.All{Object,Package}Facts accessors expose too much:
-		// all facts, of all types, for all dependencies in the action
-		// graph. Not only does the representation grow quadratically,
-		// but it violates the separate compilation paradigm, allowing
-		// analysis implementations to communicate with indirect
-		// dependencies that are not mentioned in the export data.
-		//
-		// It's not clear how to fix this short of a rather expensive
-		// filtering step after each action that enumerates all the
-		// objects that would appear in export data, and deletes
-		// facts associated with objects not in this set.
-
-		// Optionally serialize/deserialize fact
-		// to verify that it works across address spaces
-		// and is deterministic.
-		if sanityCheck {
-			encodedFact, err := codeFact(fact)
-			if err != nil {
-				act.runner.log.Panicf("internal error: encoding of %T fact failed in %v", fact, act)
-			}
-			fact = encodedFact
-		}
-
-		if isFactsInheritDebug {
-			factsInheritDebugf("%v: inherited %T fact for %s: %s", act, fact, key.pkg.Path(), fact)
-		}
-
-		act.packageFacts[key] = fact
-	}
-}
-
-// NOTE(ldez) altered: `new` is renamed to `newFact`.
-// codeFact encodes then decodes a fact,
-// just to exercise that logic.
-func codeFact(fact analysis.Fact) (analysis.Fact, error) {
-	// We encode facts one at a time.
-	// A real modular driver would emit all facts
-	// into one encoder to improve gob efficiency.
-	var buf bytes.Buffer
-	if err := gob.NewEncoder(&buf).Encode(fact); err != nil {
-		return nil, err
-	}
-
-	// Encode it twice and assert that we get the same bits.
-	// This helps detect nondeterministic Gob encoding (e.g. of maps).
-	var buf2 bytes.Buffer
-	if err := gob.NewEncoder(&buf2).Encode(fact); err != nil {
-		return nil, err
-	}
-	if !bytes.Equal(buf.Bytes(), buf2.Bytes()) {
-		return nil, fmt.Errorf("encoding of %T fact is nondeterministic", fact)
-	}
-
-	newFact := reflect.New(reflect.TypeOf(fact).Elem()).Interface().(analysis.Fact)
-	if err := gob.NewDecoder(&buf).Decode(newFact); err != nil {
-		return nil, err
-	}
-	return newFact, nil
-}
-
 // NOTE(ldez) no alteration.
 // exportedFrom reports whether obj may be visible to a package that imports pkg.
 // This includes not just the exported members of pkg, but also unexported
@@ -344,7 +244,7 @@ func exportedFrom(obj types.Object, pkg *types.Package) bool {
 	return false // Nil, Builtin, Label, or PkgName
 }
 
-// NOTE(ldez) altered: logger; `act.factType`.
+// NOTE(ldez) altered: logger; `act.factType`; facts of the dependencies (see runner_facts.go).
 // ObjectFact retrieves a fact associated with obj,
 // and returns true if one was found.
 // Given a value ptr of type *T, where *T satisfies Fact,
@@ -356,7 +256,7 @@ func (act *action) ObjectFact(obj types.Object, ptr analysis.Fact) bool {
 		panic("nil object")
 	}
 	key := objectFactKey{obj, act.factType(ptr)}
-	if v, ok := act.objectFacts[key]; ok {
+	if v, ok := act.objectFactsOf(obj)[key]; ok {
 		reflect.ValueOf(ptr).Elem().Set(reflect.ValueOf(v).Elem())
 		return true
 	}
@@ -385,7 +285,7 @@ func (act *action) exportObjectFact(obj types.Object, fact analysis.Fact) {
 	}
 }
 
-// NOTE(ldez) no alteration.
+// NOTE(ldez) altered: facts of the dependencies (see runner_facts.go).
 // AllObjectFacts returns a new slice containing all object facts of
 // the analysis's FactTypes in unspecified order.
 //
@@ -395,10 +295,17 @@ func (act *action) AllObjectFacts() []analysis.ObjectFact {
 	for k, fact := range act.objectFacts {
 		facts = append(facts, analysis.ObjectFact{Object: k.obj, Fact: fact})
 	}
+	act.forEachDepFactProducer(func(producer *action, direct bool) {
+		for k, fact := range producer.objectFacts {
+			if objectFactVisible(k.obj, direct) {
+				facts = append(facts, analysis.ObjectFact{Object: k.obj, Fact: fact})
+			}
+		}
+	})
 	return facts
 }
 
-// NOTE(ldez) altered: `act.factType`.
+// NOTE(ldez) altered: `act.factType`; facts of the dependencies (see runner_facts.go).
 // PackageFact retrieves a fact associated with package pkg,
 // which must be this package or one of its dependencies.
 //
@@ -408,7 +315,7 @@ func (act *action) PackageFact(pkg *types.Package, ptr analysis.Fact) bool {
 		panic("nil package")
 	}
 	key := packageFactKey{pkg, act.factType(ptr)}
-	if v, ok := act.packageFacts[key]; ok {
+	if v, ok := act.packageFactsOf(pkg)[key]; ok {
 		reflect.ValueOf(ptr).Elem().Set(reflect.ValueOf(v).Elem())
 		return true
 	}
@@ -440,7 +347,7 @@ func (act *action) factType(fact analysis.Fact) reflect.Type {
 	return t
 }
 
-// NOTE(ldez) no alteration.
+// NOTE(ldez) altered: facts of the dependencies (see runner_facts.go).
 // AllPackageFacts returns a new slice containing all package
 // facts of the analysis's FactTypes in unspecified order.
 //
@@ -450,6 +357,11 @@ func (act *action) AllPackageFacts() []analysis.PackageFact {
 	for k, fact := range act.packageFacts {
 		facts = append(facts, analysis.PackageFact{Package: k.pkg, Fact: fact})
 	}
+	act.forEachDepFactProducer(func(producer *action, _ bool) {
+		for k, fact := range producer.packageFacts {
+			facts = append(facts, analysis.PackageFact{Package: k.pkg, Fact: fact})
+		}
+	})
 	return facts
 }
 

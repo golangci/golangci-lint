@@ -31,14 +31,12 @@ var (
 	isMemoryDebug     = logutils.HaveDebugTag(logutils.DebugKeyGoAnalysisMemory)
 	issuesCacheDebugf = logutils.Debug(logutils.DebugKeyGoAnalysisIssuesCache)
 
-	factsDebugf         = logutils.Debug(logutils.DebugKeyGoAnalysisFacts)
-	isFactsDebug        = logutils.HaveDebugTag(logutils.DebugKeyGoAnalysisFacts)
-	factsCacheDebugf    = logutils.Debug(logutils.DebugKeyGoAnalysisFactsCache)
-	isFactsCacheDebug   = logutils.HaveDebugTag(logutils.DebugKeyGoAnalysisFactsCache)
-	factsInheritDebugf  = logutils.Debug(logutils.DebugKeyGoAnalysisFactsInherit)
-	isFactsInheritDebug = logutils.HaveDebugTag(logutils.DebugKeyGoAnalysisFactsInherit)
-	factsExportDebugf   = logutils.Debug(logutils.DebugKeyGoAnalysisFacts)
-	isFactsExportDebug  = logutils.HaveDebugTag(logutils.DebugKeyGoAnalysisFactsExport)
+	factsDebugf        = logutils.Debug(logutils.DebugKeyGoAnalysisFacts)
+	isFactsDebug       = logutils.HaveDebugTag(logutils.DebugKeyGoAnalysisFacts)
+	factsCacheDebugf   = logutils.Debug(logutils.DebugKeyGoAnalysisFactsCache)
+	isFactsCacheDebug  = logutils.HaveDebugTag(logutils.DebugKeyGoAnalysisFactsCache)
+	factsExportDebugf  = logutils.Debug(logutils.DebugKeyGoAnalysisFacts)
+	isFactsExportDebug = logutils.HaveDebugTag(logutils.DebugKeyGoAnalysisFactsExport)
 )
 
 type Diagnostic struct {
@@ -58,6 +56,7 @@ type runner struct {
 	passToPkg      map[*analysis.Pass]*packages.Package
 	passToPkgGuard sync.Mutex
 	sw             *timeutils.Stopwatch
+	factProducers  factProducers // see runner_facts.go
 }
 
 func newRunner(prefix string, logger logutils.Log, pkgCache *cache.Cache, loadGuard *load.Guard,
@@ -252,6 +251,8 @@ func (r *runner) analyze(pkgs []*packages.Package, analyzers []*analysis.Analyze
 			actions:    actionPerPkg[pkg],
 			loadGuard:  r.loadGuard,
 			dependents: 1, // self dependent
+
+			factProducers: &r.factProducers,
 		}
 	}
 	for _, act := range actions {
