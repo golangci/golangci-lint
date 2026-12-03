@@ -156,7 +156,7 @@ require (
 	golang.org/x/tools v0.53.0
 	honnef.co/go/tools v0.8.2
 	mvdan.cc/gofumpt v0.12.0
-	mvdan.cc/unparam v0.0.0-20260823230713-2fa3d841b0c8
+	mvdan.cc/unparam v0.0.0-20261102141913-394cd0a56cd5
 )
 
 require (
