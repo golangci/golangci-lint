@@ -1401,6 +1401,11 @@
               "type": "boolean",
               "default": false
             },
+            "nil-case-required": {
+              "description": "Type switches must include a nil case to be exhaustive.",
+              "type": "boolean",
+              "default": false
+            },
             "default-signifies-exhaustive": {
               "description": "Presence of `default` case in switch statements satisfies exhaustiveness, even if all enum members are not listed.",
               "type": "boolean",
