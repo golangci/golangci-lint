@@ -541,6 +541,10 @@ linters:
       # Switch statement requires default case even if exhaustive.
       # Default: false
       default-case-required: true
+      # Type switches must include a nil case to be exhaustive.
+      # Related to `typeswitch` check.
+      # Default: false
+      nil-case-required: true
       # Only consider enumerated constants declared using iota.
       # Default: false
       only-iota-constants: true

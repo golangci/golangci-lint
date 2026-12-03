@@ -477,6 +477,7 @@ type ExhaustiveSettings struct {
 	IgnoreConstants            []string `mapstructure:"ignore-constants"`
 	DefaultSignifiesExhaustive bool     `mapstructure:"default-signifies-exhaustive"`
 	DefaultCaseRequired        bool     `mapstructure:"default-case-required"`
+	CaseNilRequired            bool     `mapstructure:"case-nil-required"`
 	PackageScopeOnly           bool     `mapstructure:"package-scope-only"`
 	OnlyIotaConstants          bool     `mapstructure:"only-iota-constants"`
 	DisregardConstantsBitwise  bool     `mapstructure:"disregard-constants-bitwise"`
