@@ -8,6 +8,35 @@ If you value it, consider supporting us, we appreciate it!
 
 <!-- START --->
 
+### v2.16.0
+
+_Released on 2026-12-09_
+
+1. Linters new features or changes
+   * `depguard`: from 2.2.1 to 2.3.0
+   * `errchkjson`: from 0.4.1 to 0.5.0
+   * `exhaustive`: from 0.15.0 to 0.18.0
+   * `gosec`: from 2.29.0 to 2.30.0
+   * `govet-modernize`: from 0.52.0 to 0.53.0
+   * `predeclared`: from 0.3.0 to 0.4.0
+   * `unparam`: to 394cd0a56cd5
+2. Linters bug fixes
+   * `bodyclose`: to 8bb60b19bea4
+   * `canonicalheader`: from e18e5c5a078 to v1.1.3
+   * `errorlint`: from 1.9.0 to 1.9.1
+   * `funcorder`: from 0.6.0 to 0.6.1
+   * `golines`: from 0.16.0 to 0.16.1
+   * `loggercheck`: from 0.13.0 to 0.13.1
+   * `protogetter`: from 1.0.1 to 1.0.2
+   * `recvcheck`: from 0.3.1 to 0.3.2
+3. Bug fixes
+   * fix: don't copy the facts of the dependencies into each action
+   * fix: remove empty line when fixing unused nolint directives
+   * fix: split CompiledGoFiles and IgnoredFiles hash
+   * fix: use GOOS/GOARCH as cache salt
+   * fix(teamcity): don't cut on escaped characters
+   * fix(teamcity): filepath encoding
+
 ### v2.15.0
 
 _Released on 2026-10-16_
