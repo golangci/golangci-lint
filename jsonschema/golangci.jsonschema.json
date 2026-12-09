@@ -516,6 +516,7 @@
         "G122",
         "G123",
         "G124",
+        "G125",
         "G201",
         "G202",
         "G203",
@@ -1400,6 +1401,11 @@
               "type": "boolean",
               "default": false
             },
+            "nil-case-required": {
+              "description": "Type switches must include a nil case to be exhaustive.",
+              "type": "boolean",
+              "default": false
+            },
             "default-signifies-exhaustive": {
               "description": "Presence of `default` case in switch statements satisfies exhaustiveness, even if all enum members are not listed.",
               "type": "boolean",
@@ -1431,6 +1437,16 @@
             },
             "package-scope-only": {
               "description": "Consider enums only in package scopes, not in inner scopes.",
+              "type": "boolean",
+              "default": false
+            },
+            "only-iota-constants": {
+              "description": "Only consider enumerated constants declared using iota.",
+              "type": "boolean",
+              "default": false
+            },
+            "disregard-constants-bitwise": {
+              "description": "Disregard enumerated constants that are declared using bitwise operators (& | ^ &^ << >>) in their values.",
               "type": "boolean",
               "default": false
             }

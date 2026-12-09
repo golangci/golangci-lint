@@ -541,6 +541,16 @@ linters:
       # Switch statement requires default case even if exhaustive.
       # Default: false
       default-case-required: true
+      # Type switches must include a nil case to be exhaustive.
+      # Related to `typeswitch` check.
+      # Default: false
+      nil-case-required: true
+      # Only consider enumerated constants declared using iota.
+      # Default: false
+      only-iota-constants: true
+      # Disregard enumerated constants that are declared using bitwise operators (& | ^ &^ << >>) in their values.
+      # Default: false
+      disregard-constants-bitwise: true
 
     exhaustruct:
       # List of regular expressions to match type names that should be processed.
@@ -846,8 +856,8 @@ linters:
       # Disable all checks.
       # Default: false
       disable-all: true
-      # Which checks should be enabled in addition to default checks; can't be combined with 'disabled-checks'.
-      # By default, list of stable checks is used (https://go-critic.com/overview#checks-overview):
+      # Which checks should be enabled in addition to default checks (or at all, if disable-all is true).
+      # The default checks are gocritic's stable checks (https://go-critic.com/overview#checks-overview):
       #   appendAssign, argOrder, assignOp, badCall, badCond, captLocal, caseOrder, codegenComment, commentFormatting,
       #   defaultCaseOrder, deprecatedComment, dupArg, dupBranchBody, dupCase, dupSubExpr, elseif, exitAfterDefer,
       #   flagDeref, flagName, ifElseChain, mapKey, newDeref, offBy1, regexpMust, singleCaseSwitch, sloppyLen,
@@ -1182,7 +1192,7 @@ linters:
       # Enable all checks.
       # Default: false
       enable-all: true
-      # Which checks should be disabled; can't be combined with 'enabled-checks'.
+      # Which checks should be disabled.
       # Default: []
       disabled-checks:
         - appendAssign
@@ -1678,6 +1688,7 @@ linters:
         - G122 # Filesystem TOCTOU race risk in filepath.Walk/WalkDir callbacks
         - G123 # TLS resumption may bypass VerifyPeerCertificate when VerifyConnection is unset
         - G124 # Insecure HTTP cookie configuration missing Secure, HttpOnly, or SameSite attributes
+        - G125 # Detect unescaped elements in url.JoinPath calls
         - G201 # SQL query construction using format string
         - G202 # SQL query construction using string concatenation
         - G203 # Use of unescaped data in HTML templates
@@ -1744,6 +1755,7 @@ linters:
         - G122 # Filesystem TOCTOU race risk in filepath.Walk/WalkDir callbacks
         - G123 # TLS resumption may bypass VerifyPeerCertificate when VerifyConnection is unset
         - G124 # Insecure HTTP cookie configuration missing Secure, HttpOnly, or SameSite attributes
+        - G125 # Detect unescaped elements in url.JoinPath calls
         - G201 # SQL query construction using format string
         - G202 # SQL query construction using string concatenation
         - G203 # Use of unescaped data in HTML templates
@@ -2594,6 +2606,7 @@ linters:
       # Disables the built-in method exclusions:
       # - `UnmarshalText`
       # - `UnmarshalJSON`
+      # - `UnmarshalJSONFrom`
       # - `UnmarshalYAML`
       # - `UnmarshalXML`
       # - `UnmarshalBinary`
