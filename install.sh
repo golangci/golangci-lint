@@ -265,7 +265,16 @@ untar() {
   case "${tarball}" in
     *.tar.gz | *.tgz) tar --no-same-owner -xzf "${tarball}" ;;
     *.tar) tar --no-same-owner -xf "${tarball}" ;;
-    *.zip) unzip "${tarball}" ;;
+    *.zip)
+      if is_command unzip; then
+        unzip "${tarball}"
+      elif is_command 7z; then
+        7z x "${tarball}"
+      else
+        log_err "untar requires 'unzip' or '7z' to extract ${tarball}"
+        return 1
+      fi
+      ;;
     *)
       log_err "untar unknown archive format for ${tarball}"
       return 1
