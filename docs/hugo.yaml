@@ -83,10 +83,9 @@ params:
   description: Golangci-lint is a fast linters runner for Go.
 
   banner:
-    key: 'banner-2025-001'
+    key: 'banner-2026-001'
     message: |
-      If golangci-lint is useful for you, please consider [supporting us](/docs/donate/)! 
-      You are the only one who can make a difference!
+      You can now wear [your golangci-lint](/docs/donate/)! 
 
   navbar:
     displayTitle: true
