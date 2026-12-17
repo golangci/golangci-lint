@@ -12,12 +12,10 @@ import (
 
 func New(settings *config.TagliatelleSettings) *goanalysis.Linter {
 	cfg := tagliatelle.Config{
-		Base: tagliatelle.Base{
-			Rules: map[string]string{
-				"json":   "camel",
-				"yaml":   "camel",
-				"header": "header",
-			},
+		Rules: map[string]string{
+			"json":   "camel",
+			"yaml":   "camel",
+			"header": "header",
 		},
 	}
 
@@ -30,14 +28,12 @@ func New(settings *config.TagliatelleSettings) *goanalysis.Linter {
 
 		for _, override := range settings.Case.Overrides {
 			cfg.Overrides = append(cfg.Overrides, tagliatelle.Overrides{
-				Base: tagliatelle.Base{
-					Rules:         override.Rules,
-					ExtendedRules: toExtendedRules(override.ExtendedRules),
-					UseFieldName:  override.UseFieldName,
-					IgnoredFields: override.IgnoredFields,
-					Ignore:        override.Ignore,
-				},
-				Package: override.Package,
+				Rules:         override.Rules,
+				ExtendedRules: toExtendedRules(override.ExtendedRules),
+				UseFieldName:  override.UseFieldName,
+				IgnoredFields: override.IgnoredFields,
+				Ignore:        override.Ignore,
+				Package:       override.Package,
 			})
 		}
 	}
