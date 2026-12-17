@@ -17,34 +17,24 @@ func TestExclusionRules_Process_multiple(t *testing.T) {
 	cfg := &config.LinterExclusions{
 		Rules: []config.ExcludeRule{
 			{
-				BaseRule: config.BaseRule{
-					Text:    "^exclude$",
-					Linters: []string{"linter"},
-				},
+				Text:    "^exclude$",
+				Linters: []string{"linter"},
 			},
 			{
-				BaseRule: config.BaseRule{
-					Linters: []string{"testlinter"},
-					Path:    `_test\.go`,
-				},
+				Linters: []string{"testlinter"},
+				Path:    `_test\.go`,
 			},
 			{
-				BaseRule: config.BaseRule{
-					Text: "^testonly$",
-					Path: `_test\.go`,
-				},
+				Text: "^testonly$",
+				Path: `_test\.go`,
 			},
 			{
-				BaseRule: config.BaseRule{
-					Text:       "^nontestonly$",
-					PathExcept: `_test\.go`,
-				},
+				Text:       "^nontestonly$",
+				PathExcept: `_test\.go`,
 			},
 			{
-				BaseRule: config.BaseRule{
-					Source:  "^//go:generate ",
-					Linters: []string{"lll"},
-				},
+				Source:  "^//go:generate ",
+				Linters: []string{"lll"},
 			},
 		},
 	}
@@ -95,10 +85,8 @@ func TestExclusionRules_Process_text(t *testing.T) {
 
 	cfg := &config.LinterExclusions{
 		Rules: []config.ExcludeRule{{
-			BaseRule: config.BaseRule{
-				Text:    "^exclude$",
-				Linters: []string{"linter"},
-			},
+			Text:    "^exclude$",
+			Linters: []string{"linter"},
 		}},
 	}
 
@@ -138,28 +126,20 @@ func TestExclusionRules_Process_caseSensitive_multiple(t *testing.T) {
 	cfg := &config.LinterExclusions{
 		Rules: []config.ExcludeRule{
 			{
-				BaseRule: config.BaseRule{
-					Text:    "^exclude$",
-					Linters: []string{"linter"},
-				},
+				Text:    "^exclude$",
+				Linters: []string{"linter"},
 			},
 			{
-				BaseRule: config.BaseRule{
-					Linters: []string{"testlinter"},
-					Path:    `_test\.go`,
-				},
+				Linters: []string{"testlinter"},
+				Path:    `_test\.go`,
 			},
 			{
-				BaseRule: config.BaseRule{
-					Text: "^testonly$",
-					Path: `_test\.go`,
-				},
+				Text: "^testonly$",
+				Path: `_test\.go`,
 			},
 			{
-				BaseRule: config.BaseRule{
-					Source:  "^//go:generate ",
-					Linters: []string{"lll"},
-				},
+				Source:  "^//go:generate ",
+				Linters: []string{"lll"},
 			},
 		},
 	}
@@ -213,10 +193,8 @@ func TestExclusionRules_Process_caseSensitive_text(t *testing.T) {
 	cfg := &config.LinterExclusions{
 		Rules: []config.ExcludeRule{
 			{
-				BaseRule: config.BaseRule{
-					Text:    "^exclude$",
-					Linters: []string{"linter"},
-				},
+				Text:    "^exclude$",
+				Linters: []string{"linter"},
 			},
 		},
 	}

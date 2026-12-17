@@ -210,10 +210,8 @@ func (p *NolintFilter) extractInlineRangeFromComment(text string, g ast.Node, fs
 	buildRange := func(linters []string) *ignoredRange {
 		pos := fset.Position(g.Pos())
 		return &ignoredRange{
-			Range: result.Range{
-				From: pos.Line,
-				To:   fset.Position(g.End()).Line,
-			},
+			From:                   pos.Line,
+			To:                     fset.Position(g.End()).Line,
 			col:                    pos.Column,
 			linters:                linters,
 			matchedIssueFromLinter: make(map[string]bool),
