@@ -21,55 +21,39 @@ func TestSeverity_multiple(t *testing.T) {
 		Rules: []config.SeverityRule{
 			{
 				Severity: "info",
-				BaseRule: config.BaseRule{
-					Text:    "^ssl$",
-					Linters: []string{"gosec"},
-				},
+				Text:     "^ssl$",
+				Linters:  []string{"gosec"},
 			},
 			{
 				Severity: "info",
-				BaseRule: config.BaseRule{
-					Linters: []string{"linter"},
-					Path:    "e.go",
-				},
+				Linters:  []string{"linter"},
+				Path:     "e.go",
 			},
 			{
 				Severity: "info",
-				BaseRule: config.BaseRule{
-					Text: "^testonly$",
-					Path: `_test\.go`,
-				},
+				Text:     "^testonly$",
+				Path:     `_test\.go`,
+			},
+			{
+				Severity:   "info",
+				Text:       "^nontestonly$",
+				PathExcept: `_test\.go`,
+			},
+			{
+				Source:  "^//go:generate ",
+				Linters: []string{"lll"},
 			},
 			{
 				Severity: "info",
-				BaseRule: config.BaseRule{
-					Text:       "^nontestonly$",
-					PathExcept: `_test\.go`,
-				},
-			},
-			{
-				BaseRule: config.BaseRule{
-					Source:  "^//go:generate ",
-					Linters: []string{"lll"},
-				},
+				Source:   "^//go:dosomething",
 			},
 			{
 				Severity: "info",
-				BaseRule: config.BaseRule{
-					Source: "^//go:dosomething",
-				},
+				Linters:  []string{"someotherlinter"},
 			},
 			{
 				Severity: "info",
-				BaseRule: config.BaseRule{
-					Linters: []string{"someotherlinter"},
-				},
-			},
-			{
-				Severity: "info",
-				BaseRule: config.BaseRule{
-					Linters: []string{"somelinter"},
-				},
+				Linters:  []string{"somelinter"},
 			},
 			{
 				Severity: "info",
@@ -130,10 +114,8 @@ func TestSeverity_text(t *testing.T) {
 	opts := &config.Severity{
 		Rules: []config.SeverityRule{
 			{
-				BaseRule: config.BaseRule{
-					Text:    "^severity$",
-					Linters: []string{"linter"},
-				},
+				Text:    "^severity$",
+				Linters: []string{"linter"},
 			},
 		},
 	}
@@ -216,10 +198,8 @@ func TestSeverity_caseSensitive(t *testing.T) {
 		Rules: []config.SeverityRule{
 			{
 				Severity: "info",
-				BaseRule: config.BaseRule{
-					Text:    "^ssl$",
-					Linters: []string{"gosec", "someotherlinter"},
-				},
+				Text:     "^ssl$",
+				Linters:  []string{"gosec", "someotherlinter"},
 			},
 		},
 	}
@@ -271,9 +251,7 @@ func TestSeverity_transform(t *testing.T) {
 				Rules: []config.SeverityRule{
 					{
 						Severity: "info",
-						BaseRule: config.BaseRule{
-							Linters: []string{"linter1"},
-						},
+						Linters:  []string{"linter1"},
 					},
 				},
 			},
@@ -294,9 +272,7 @@ func TestSeverity_transform(t *testing.T) {
 				Rules: []config.SeverityRule{
 					{
 						Severity: "info",
-						BaseRule: config.BaseRule{
-							Linters: []string{"linter1"},
-						},
+						Linters:  []string{"linter1"},
 					},
 				},
 			},
@@ -317,9 +293,7 @@ func TestSeverity_transform(t *testing.T) {
 				Rules: []config.SeverityRule{
 					{
 						Severity: "info",
-						BaseRule: config.BaseRule{
-							Linters: []string{"linter1"},
-						},
+						Linters:  []string{"linter1"},
 					},
 				},
 			},
@@ -341,9 +315,7 @@ func TestSeverity_transform(t *testing.T) {
 				Rules: []config.SeverityRule{
 					{
 						Severity: "info",
-						BaseRule: config.BaseRule{
-							Linters: []string{"linter1"},
-						},
+						Linters:  []string{"linter1"},
 					},
 				},
 			},
@@ -365,9 +337,7 @@ func TestSeverity_transform(t *testing.T) {
 				Rules: []config.SeverityRule{
 					{
 						Severity: severityFromLinter,
-						BaseRule: config.BaseRule{
-							Linters: []string{"linter1"},
-						},
+						Linters:  []string{"linter1"},
 					},
 				},
 			},
@@ -389,9 +359,7 @@ func TestSeverity_transform(t *testing.T) {
 				Rules: []config.SeverityRule{
 					{
 						Severity: "info",
-						BaseRule: config.BaseRule{
-							Linters: []string{"linter1"},
-						},
+						Linters:  []string{"linter1"},
 					},
 				},
 			},
