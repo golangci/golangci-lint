@@ -105,7 +105,7 @@ require (
 	github.com/nakabonne/nestif v0.3.1
 	github.com/nishanths/exhaustive v0.18.0
 	github.com/nishanths/predeclared v0.4.0
-	github.com/nunnatsa/ginkgolinter v0.24.0
+	github.com/nunnatsa/ginkgolinter v0.25.0
 	github.com/pelletier/go-toml/v2 v2.4.3
 	github.com/quasilyte/go-ruleguard/dsl v0.3.23
 	github.com/raeperd/recvcheck v0.3.2
