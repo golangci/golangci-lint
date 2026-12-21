@@ -19,7 +19,7 @@ func New(settings *config.ModernizeSettings) *goanalysis.Linter {
 	} else {
 		for _, name := range settings.Disable {
 			switch name {
-			case "fmtappendf":
+			case "fmtappendf", "omitzero":
 				internal.LinterLogger.Warnf("%s has been removed from the modernize suite", name)
 			case "waitgroup":
 				internal.LinterLogger.Warnf("%s has been renamed to 'waitgroupgo'", name)
