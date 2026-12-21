@@ -193,6 +193,7 @@ func (b Builder) goBuild(ctx context.Context, binaryName string) error {
 		"./cmd/golangci-lint",
 	)
 	cmd.Dir = b.repo
+	cmd.Env = filterGitEnviron(os.Environ())
 
 	output, err := cmd.CombinedOutput()
 	if err != nil {
