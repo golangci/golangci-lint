@@ -753,7 +753,6 @@
         "mapsloop",
         "minmax",
         "newexpr",
-        "omitzero",
         "plusbuild",
         "rangeint",
         "reflecttypeassert",

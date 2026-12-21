@@ -2366,8 +2366,6 @@ linters:
         - minmax
         # Simplify code by using go1.26's new(expr).
         - newexpr
-        # Suggest replacing omitempty with omitzero for struct fields.
-        - omitzero
         # Remove obsolete //+build comments.
         - plusbuild
         # Replace 3-clause for loops with for-range over integers.
