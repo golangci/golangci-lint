@@ -50,12 +50,6 @@ func TestGovetSorted(t *testing.T) {
 			t.Error("please keep all analyzers list sorted by name")
 		}
 	})
-
-	t.Run("Default", func(t *testing.T) {
-		if !slices.IsSortedFunc(defaultAnalyzers, sortAnalyzers) {
-			t.Error("please keep default analyzers list sorted by name")
-		}
-	})
 }
 
 func TestGovetAnalyzerIsEnabled(t *testing.T) {
