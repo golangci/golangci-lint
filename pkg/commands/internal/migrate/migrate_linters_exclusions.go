@@ -70,22 +70,18 @@ func toExclusionRules(old *versionone.Config) []versiontwo.ExcludeRule {
 		}
 
 		results = append(results, versiontwo.ExcludeRule{
-			BaseRule: versiontwo.BaseRule{
-				Linters:    names,
-				Path:       rule.Path,
-				PathExcept: rule.PathExcept,
-				Text:       addPrefix(old.Issues, rule.Text),
-				Source:     addPrefix(old.Issues, rule.Source),
-			},
+			Linters:    names,
+			Path:       rule.Path,
+			PathExcept: rule.PathExcept,
+			Text:       addPrefix(old.Issues, rule.Text),
+			Source:     addPrefix(old.Issues, rule.Source),
 		})
 	}
 
 	for _, pattern := range old.Issues.ExcludePatterns {
 		results = append(results, versiontwo.ExcludeRule{
-			BaseRule: versiontwo.BaseRule{
-				Path: new(`(.+)\.go$`),
-				Text: addPrefix(old.Issues, new(pattern)),
-			},
+			Path: new(`(.+)\.go$`),
+			Text: addPrefix(old.Issues, new(pattern)),
 		})
 	}
 
@@ -126,10 +122,8 @@ func linterTestExclusions(old versionone.LintersSettings) []versiontwo.ExcludeRu
 	}
 
 	return []versiontwo.ExcludeRule{{
-		BaseRule: versiontwo.BaseRule{
-			Linters: excludedTestLinters,
-			Path:    new(`(.+)_test\.go`),
-		},
+		Linters: excludedTestLinters,
+		Path:    new(`(.+)_test\.go`),
 	}}
 }
 
