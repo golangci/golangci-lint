@@ -45,7 +45,7 @@ require (
 	github.com/bombsimon/wsl/v5 v5.9.0
 	github.com/breml/bidichk v0.3.4
 	github.com/breml/errchkjson v0.5.0
-	github.com/butuzov/ireturn v0.4.1
+	github.com/butuzov/ireturn v0.4.2-0.20261220155328-3f6ed7207aff
 	github.com/butuzov/mirror v1.3.3
 	github.com/catenacyber/perfsprint v0.10.1
 	github.com/charithe/durationcheck v0.0.11
