@@ -1708,6 +1708,7 @@ linters:
         - G406 # Detect the usage of deprecated MD4 or RIPEMD160
         - G407 # Use of hardcoded IV/nonce for encryption
         - G408 # Stateful misuse of ssh.PublicKeyCallback leading to auth bypass
+        - G409 # Comparison of an HMAC digest is not constant-time
         - G501 # Import blocklist: crypto/md5
         - G502 # Import blocklist: crypto/des
         - G503 # Import blocklist: crypto/rc4
@@ -1775,6 +1776,7 @@ linters:
         - G406 # Detect the usage of deprecated MD4 or RIPEMD160
         - G407 # Use of hardcoded IV/nonce for encryption
         - G408 # Stateful misuse of ssh.PublicKeyCallback leading to auth bypass
+        - G409 # Comparison of an HMAC digest is not constant-time
         - G501 # Import blocklist: crypto/md5
         - G502 # Import blocklist: crypto/des
         - G503 # Import blocklist: crypto/rc4
