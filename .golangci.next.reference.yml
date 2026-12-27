@@ -2775,7 +2775,6 @@ linters:
             - "call-chain"
             - "loop"
             - "method-call"
-            - "exit-after-defer"
             - "recover"
             - "immediate-recover"
             - "return"
@@ -2986,11 +2985,6 @@ linters:
           arguments:
             - "crypto/md5"
             - "crypto/sha1"
-            # Or restrict a ban to some files.
-            - packages:
-                - "github.com/pkg/errors"
-              paths:
-                - "^internal/"
         # https://revive.run/r/#increment-decrement
         - name: increment-decrement
           severity: warning
@@ -3128,11 +3122,6 @@ linters:
           severity: warning
           disabled: false
           exclude: [""]
-        # https://revive.run/r/#redundant-var-decl
-        - name: redundant-var-decl
-          severity: warning
-          disabled: false
-          exclude: [""]
         # https://revive.run/r/#string-format
         - name: string-format
           severity: warning
@@ -3191,11 +3180,6 @@ linters:
           exclude: [""]
           arguments:
             - accept-ignored-assertion-result: true
-        # https://revive.run/r/#unclosed-http-body
-        - name: unclosed-http-body
-          severity: warning
-          disabled: false
-          exclude: [""]
         # https://revive.run/r/#unconditional-recursion
         - name: unconditional-recursion
           severity: warning
@@ -3275,11 +3259,6 @@ linters:
           exclude: [""]
         # https://revive.run/r/#use-fmt-print
         - name: use-fmt-print
-          severity: warning
-          disabled: false
-          exclude: [""]
-        # https://revive.run/r/#use-new
-        - name: use-new
           severity: warning
           disabled: false
           exclude: [""]
