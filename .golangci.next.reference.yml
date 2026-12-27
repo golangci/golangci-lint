@@ -126,6 +126,7 @@ linters:
     - unparam
     - unqueryvet
     - unused
+    - usebacktick
     - usestdlibvars
     - usetesting
     - varnamelen
@@ -244,6 +245,7 @@ linters:
     - unparam
     - unqueryvet
     - unused
+    - usebacktick
     - usestdlibvars
     - usetesting
     - varnamelen

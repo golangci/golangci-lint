@@ -113,6 +113,7 @@ import (
 	"github.com/golangci/golangci-lint/v2/pkg/golinters/unparam"
 	"github.com/golangci/golangci-lint/v2/pkg/golinters/unqueryvet"
 	"github.com/golangci/golangci-lint/v2/pkg/golinters/unused"
+	"github.com/golangci/golangci-lint/v2/pkg/golinters/usebacktick"
 	"github.com/golangci/golangci-lint/v2/pkg/golinters/usestdlibvars"
 	"github.com/golangci/golangci-lint/v2/pkg/golinters/usetesting"
 	"github.com/golangci/golangci-lint/v2/pkg/golinters/varnamelen"
@@ -703,6 +704,11 @@ func (LinterBuilder) Build(cfg *config.Config) ([]*linter.Config, error) {
 			ConsiderSlow().
 			WithChangeTypes().
 			WithURL("https://github.com/dominikh/go-tools/tree/HEAD/unused"),
+
+		linter.NewConfig(usebacktick.New()).
+			WithSince("v2.17.0").
+			WithAutoFix().
+			WithURL("https://github.com/ccoVeille/usebacktick"),
 
 		linter.NewConfig(usestdlibvars.New(&cfg.Linters.Settings.UseStdlibVars)).
 			WithSince("v1.48.0").
