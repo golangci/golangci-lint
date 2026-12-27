@@ -832,12 +832,10 @@ func toTagAlignSettings(old versionone.TagAlignSettings) versiontwo.TagAlignSett
 
 func toTagliatelleSettings(old versionone.TagliatelleSettings) versiontwo.TagliatelleSettings {
 	tcase := versiontwo.TagliatelleCase{
-		TagliatelleBase: versiontwo.TagliatelleBase{
-			Rules:         old.Case.Rules,
-			UseFieldName:  old.Case.UseFieldName,
-			IgnoredFields: old.Case.IgnoredFields,
-		},
-		Overrides: []versiontwo.TagliatelleOverrides{},
+		Rules:         old.Case.Rules,
+		UseFieldName:  old.Case.UseFieldName,
+		IgnoredFields: old.Case.IgnoredFields,
+		Overrides:     []versiontwo.TagliatelleOverrides{},
 	}
 
 	for k, rule := range old.Case.ExtendedRules {

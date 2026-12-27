@@ -38,7 +38,7 @@ import (
 const factsTestArchive = `-- go.mod --
 module example.com/facts
 
-go 1.26
+go 1.27
 -- a/a.go --
 package a
 

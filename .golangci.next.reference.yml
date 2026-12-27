@@ -1968,7 +1968,7 @@ linters:
         - httpresponse
         # Detect impossible interface-to-interface type assertions.
         - ifaceassert
-        # Find calls to functions and uses of constants marked with a "//go:fix inline" directive.
+        # Apply fixes based on 'go:fix inline' comment directives.
         - inline
         # Check references to loop variables from within nested functions.
         - loopclosure
@@ -1980,6 +1980,8 @@ linters:
         - nilness
         # Check consistency of Printf format strings and arguments.
         - printf
+        # Report failure to check bufio.Scanner.Err.
+        - scannererr
         # Check for comparing reflect.Value values with == or reflect.DeepEqual.
         - reflectvaluecompare
         # Check for possible unintended shadowing of variables.
@@ -1990,6 +1992,8 @@ linters:
         - sigchanyzer
         # Check for invalid structured logging calls.
         - slog
+        # Report failure to check sql.Rows.Err.
+        - sqlrowserr
         # Check the argument type of sort.Slice.
         - sortslice
         # Check signature of methods of well-known interfaces.
@@ -2058,11 +2062,13 @@ linters:
         - nilness
         - printf
         - reflectvaluecompare
+        - scannererr
         - shadow
         - shift
         - sigchanyzer
         - slog
         - sortslice
+        - sqlrowserr
         - stdmethods
         - stdversion
         - stringintconv

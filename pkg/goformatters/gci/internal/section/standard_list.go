@@ -1,6 +1,6 @@
 package section
 
-// Code generated based on go1.27.0 Thu May 28 17:10:42 2026 -0700 X:boringcrypto,arenas,runtimesecret. DO NOT EDIT.
+// Code generated based on go1.28.0:boringcrypto,arenas,runtimesecret,cgobindings,vetfiles. DO NOT EDIT.
 
 var standardPackages = map[string]struct{}{
 	"archive/tar":            {},
@@ -77,6 +77,7 @@ var standardPackages = map[string]struct{}{
 	"expvar":                 {},
 	"flag":                   {},
 	"fmt":                    {},
+	"go/analysis":            {},
 	"go/ast":                 {},
 	"go/build":               {},
 	"go/build/constraint":    {},
@@ -90,6 +91,7 @@ var standardPackages = map[string]struct{}{
 	"go/scanner":             {},
 	"go/token":               {},
 	"go/types":               {},
+	"go/types/exportdata":    {},
 	"go/version":             {},
 	"hash":                   {},
 	"hash/adler32":           {},
@@ -159,6 +161,8 @@ var standardPackages = map[string]struct{}{
 	"runtime/race":           {},
 	"runtime/secret":         {},
 	"runtime/trace":          {},
+	"simd":                   {},
+	"simd/archsimd":          {},
 	"slices":                 {},
 	"sort":                   {},
 	"strconv":                {},

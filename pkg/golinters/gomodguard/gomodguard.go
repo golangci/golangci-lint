@@ -139,9 +139,7 @@ func Migration(old *config.GoModGuardSettings) any {
 	for _, blocked := range old.Blocked.Modules {
 		for name, module := range blocked {
 			cfg.Blocked = append(cfg.Blocked, goModGuardv2Blocked{
-				goModGuardv2Base: goModGuardv2Base{
-					Module: name,
-				},
+				Module:          name,
 				Recommendations: module.Recommendations,
 				Reason:          module.Reason,
 			})

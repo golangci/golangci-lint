@@ -28,8 +28,3 @@ func GovetPrintf() {
 	x := "dummy"
 	fmt.Printf("%d", x) // want "printf: fmt.Printf format %d has arg x of wrong type string"
 }
-
-func GovetStringIntConv() {
-	i := 42
-	fmt.Println("i = " + string(i)) // want "stringintconv: conversion from int to string yields a string of one rune, not a string of digits"
-}

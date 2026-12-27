@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.4
-FROM golang:1.27-alpine
+FROM golang:1.28-alpine
 
 ARG TARGETPLATFORM
 

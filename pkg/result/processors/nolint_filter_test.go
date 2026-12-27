@@ -227,11 +227,9 @@ func Test_ignoredRange_doesMatch(t *testing.T) {
 
 	for _, testcase := range testcases {
 		ir := ignoredRange{
-			col: 20,
-			Range: result.Range{
-				From: 5,
-				To:   20,
-			},
+			col:     20,
+			From:    5,
+			To:      20,
 			linters: testcase.linters,
 		}
 

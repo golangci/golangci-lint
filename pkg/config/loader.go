@@ -262,10 +262,8 @@ func (l *Loader) handleFormatterExclusions() {
 
 	for _, path := range l.cfg.Formatters.Exclusions.Paths {
 		l.cfg.Linters.Exclusions.Rules = append(l.cfg.Linters.Exclusions.Rules, ExcludeRule{
-			BaseRule: BaseRule{
-				Linters: l.cfg.Formatters.Enable,
-				Path:    path,
-			},
+			Linters: l.cfg.Formatters.Enable,
+			Path:    path,
 		})
 	}
 }

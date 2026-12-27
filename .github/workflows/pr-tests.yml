@@ -12,7 +12,7 @@ env:
   # ex:
   # - 1.18beta1 -> 1.18.0-beta.1
   # - 1.18rc1 -> 1.18.0-rc.1
-  GO_VERSION: '1.27'
+  GO_VERSION: '1.28.0-rc.1'
 
 jobs:
   # Check if there is any dirty change for go mod tidy
@@ -46,7 +46,7 @@ jobs:
           # - 1.18beta1 -> 1.18.0-beta.1
           # - 1.18rc1 -> 1.18.0-rc.1
           # NOTE(ldez): must always use the previous version of Go before a Go release.
-           go-version: ${{ env.GO_VERSION }}
+           go-version: '1.27'
       - name: lint
         uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
         with:
@@ -86,8 +86,8 @@ jobs:
           - ubuntu-latest
           - ubuntu-24.04-arm
         golang:
-          - '1.26'
           - '1.27'
+          - '1.28.0-rc.1'
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

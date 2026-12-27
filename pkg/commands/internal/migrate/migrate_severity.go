@@ -15,14 +15,12 @@ func toSeverity(old *versionone.Config) versiontwo.Severity {
 		}
 
 		rules = append(rules, versiontwo.SeverityRule{
-			BaseRule: versiontwo.BaseRule{
-				Linters:    names,
-				Path:       rule.Path,
-				PathExcept: rule.PathExcept,
-				Text:       rule.Text,
-				Source:     rule.Source,
-			},
-			Severity: rule.Severity,
+			Linters:    names,
+			Path:       rule.Path,
+			PathExcept: rule.PathExcept,
+			Text:       rule.Text,
+			Source:     rule.Source,
+			Severity:   rule.Severity,
 		})
 	}
 

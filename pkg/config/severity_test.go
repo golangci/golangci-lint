@@ -15,14 +15,10 @@ func TestSeverity_Validate(t *testing.T) {
 			desc: "default with rules",
 			severity: &Severity{
 				Default: "high",
-				Rules: []SeverityRule{
-					{
-						Severity: "low",
-						BaseRule: BaseRule{
-							Path: "test",
-						},
-					},
-				},
+				Rules: []SeverityRule{{
+					Severity: "low",
+					Path:     "test",
+				}},
 			},
 		},
 		{
@@ -35,14 +31,10 @@ func TestSeverity_Validate(t *testing.T) {
 			desc: "same severity between default and rule",
 			severity: &Severity{
 				Default: "high",
-				Rules: []SeverityRule{
-					{
-						Severity: "high",
-						BaseRule: BaseRule{
-							Path: "test",
-						},
-					},
-				},
+				Rules: []SeverityRule{{
+					Severity: "high",
+					Path:     "test",
+				}},
 			},
 		},
 	}
@@ -67,14 +59,10 @@ func TestSeverity_Validate_error(t *testing.T) {
 			desc: "missing default severity",
 			severity: &Severity{
 				Default: "",
-				Rules: []SeverityRule{
-					{
-						Severity: "low",
-						BaseRule: BaseRule{
-							Path: "test",
-						},
-					},
-				},
+				Rules: []SeverityRule{{
+					Severity: "low",
+					Path:     "test",
+				}},
 			},
 			expected: "can't set severity rule option: no default severity defined",
 		},
@@ -82,13 +70,9 @@ func TestSeverity_Validate_error(t *testing.T) {
 			desc: "missing rule severity",
 			severity: &Severity{
 				Default: "high",
-				Rules: []SeverityRule{
-					{
-						BaseRule: BaseRule{
-							Path: "test",
-						},
-					},
-				},
+				Rules: []SeverityRule{{
+					Path: "test",
+				}},
 			},
 			expected: "error in severity rule #0: severity should be set",
 		},
@@ -107,9 +91,7 @@ func TestSeverity_Validate_error(t *testing.T) {
 func TestSeverityRule_Validate(t *testing.T) {
 	rule := &SeverityRule{
 		Severity: "low",
-		BaseRule: BaseRule{
-			Path: "test",
-		},
+		Path:     "test",
 	}
 
 	err := rule.Validate()
@@ -125,9 +107,7 @@ func TestSeverityRule_Validate_error(t *testing.T) {
 		{
 			desc: "missing severity",
 			rule: &SeverityRule{
-				BaseRule: BaseRule{
-					Path: "test",
-				},
+				Path: "test",
 			},
 			expected: "severity should be set",
 		},
@@ -142,19 +122,15 @@ func TestSeverityRule_Validate_error(t *testing.T) {
 			desc: "invalid path rule",
 			rule: &SeverityRule{
 				Severity: "low",
-				BaseRule: BaseRule{
-					Path: "**test",
-				},
+				Path:     "**test",
 			},
 			expected: "invalid path regex: error parsing regexp: missing argument to repetition operator: `*`",
 		},
 		{
 			desc: "invalid path-except rule",
 			rule: &SeverityRule{
-				Severity: "low",
-				BaseRule: BaseRule{
-					PathExcept: "**test",
-				},
+				Severity:   "low",
+				PathExcept: "**test",
 			},
 			expected: "invalid path-except regex: error parsing regexp: missing argument to repetition operator: `*`",
 		},
@@ -162,9 +138,7 @@ func TestSeverityRule_Validate_error(t *testing.T) {
 			desc: "invalid text rule",
 			rule: &SeverityRule{
 				Severity: "low",
-				BaseRule: BaseRule{
-					Text: "**test",
-				},
+				Text:     "**test",
 			},
 			expected: "invalid text regex: error parsing regexp: missing argument to repetition operator: `*`",
 		},
@@ -172,20 +146,16 @@ func TestSeverityRule_Validate_error(t *testing.T) {
 			desc: "invalid source rule",
 			rule: &SeverityRule{
 				Severity: "low",
-				BaseRule: BaseRule{
-					Source: "**test",
-				},
+				Source:   "**test",
 			},
 			expected: "invalid source regex: error parsing regexp: missing argument to repetition operator: `*`",
 		},
 		{
 			desc: "path and path-expect",
 			rule: &SeverityRule{
-				Severity: "low",
-				BaseRule: BaseRule{
-					Path:       "test",
-					PathExcept: "test",
-				},
+				Severity:   "low",
+				Path:       "test",
+				PathExcept: "test",
 			},
 			expected: "path and path-except should not be set at the same time",
 		},
