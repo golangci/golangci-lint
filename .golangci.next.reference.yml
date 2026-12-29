@@ -486,6 +486,14 @@ linters:
       # Default: false
       report-no-exported: false
 
+    errname:
+      # Also check local error variables, constants, and types.
+      # Default: false
+      include-local-errors: true
+      # Regular expression for local error variable and constant names when include-local-errors is enabled.
+      # Default: ^.*\p{Ll}Err$
+      local-errors-pattern: '^err\p{Lu}.*$'
+
     errorlint:
       # Check whether fmt.Errorf uses the %w verb for formatting errors.
       # See the https://github.com/polyfloyd/go-errorlint for caveats.
