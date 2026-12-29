@@ -267,6 +267,7 @@ type LintersSettings struct {
 	EmbeddedStructFieldCheck EmbeddedStructFieldCheckSettings `mapstructure:"embeddedstructfieldcheck"`
 	Errcheck                 ErrcheckSettings                 `mapstructure:"errcheck"`
 	ErrChkJSON               ErrChkJSONSettings               `mapstructure:"errchkjson"`
+	Errname                  ErrnameSettings                  `mapstructure:"errname"`
 	ErrorLint                ErrorLintSettings                `mapstructure:"errorlint"`
 	Exhaustive               ExhaustiveSettings               `mapstructure:"exhaustive"`
 	Exhaustruct              ExhaustructSettings              `mapstructure:"exhaustruct"`
@@ -453,6 +454,11 @@ type ErrcheckSettings struct {
 type ErrChkJSONSettings struct {
 	CheckErrorFreeEncoding bool `mapstructure:"check-error-free-encoding"`
 	ReportNoExported       bool `mapstructure:"report-no-exported"`
+}
+
+type ErrnameSettings struct {
+	IncludeLocalErrors bool   `mapstructure:"include-local-errors"`
+	LocalErrorsPattern string `mapstructure:"local-errors-pattern"`
 }
 
 type ErrorLintSettings struct {

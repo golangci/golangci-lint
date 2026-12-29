@@ -240,7 +240,7 @@ func (LinterBuilder) Build(cfg *config.Config) ([]*linter.Config, error) {
 			WithLoadForGoAnalysis().
 			WithURL("https://github.com/breml/errchkjson"),
 
-		linter.NewConfig(errname.New()).
+		linter.NewConfig(errname.New(&cfg.Linters.Settings.Errname)).
 			WithSince("v1.42.0").
 			WithLoadForGoAnalysis().
 			WithURL("https://github.com/Antonboom/errname"),

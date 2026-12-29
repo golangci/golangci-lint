@@ -1322,6 +1322,22 @@
             }
           }
         },
+        "errnameSettings": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "include-local-errors": {
+              "description": "Also check local error variables, constants, and types.",
+              "type": "boolean",
+              "default": false
+            },
+            "local-errors-pattern": {
+              "description": "Regular expression for local error variable and constant names when include-local-errors is enabled.",
+              "type": "string",
+              "default": "^.*\\p{Ll}Err$"
+            }
+          }
+        },
         "errorlintSettings": {
           "type": "object",
           "additionalProperties": false,
@@ -5168,6 +5184,9 @@
             },
             "errchkjson": {
               "$ref": "#/definitions/settings/definitions/errchkjsonSettings"
+            },
+            "errname": {
+              "$ref": "#/definitions/settings/definitions/errnameSettings"
             },
             "errorlint": {
               "$ref": "#/definitions/settings/definitions/errorlintSettings"

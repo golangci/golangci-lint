@@ -1,0 +1,7 @@
+version: "2"
+
+linters:
+  settings:
+    errname:
+      include-local-errors: true
+      local-errors-pattern: '^err\p{Lu}.*$'
