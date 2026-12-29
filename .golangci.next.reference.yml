@@ -2611,6 +2611,7 @@ linters:
       # - `UnmarshalXML`
       # - `UnmarshalBinary`
       # - `GobDecode`
+      # - `Scan`
       # Default: false
       disable-builtin: true
       # User-defined method exclusions.
